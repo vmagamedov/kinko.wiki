@@ -1,0 +1,2 @@
+In **Kinko** DSL everything is an expression. You can nest things using indentation,
+mostly, or using parentheses when you need to stay on the same line.
