@@ -1,7 +1,4 @@
-Kinko
-=====
-
-Markup DSL, statically checked, indentation based, `Graph API`-friendly.
+**Kinko** is a markup DSL, statically checked, indentation based, `Graph API`-friendly.
 
 The main purpose of this DSL is to generate `GraphQL`-like query based on
 statically checked source code. This means that all you need is provide
