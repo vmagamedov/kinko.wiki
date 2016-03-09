@@ -1,0 +1,56 @@
+Kinko
+=====
+
+Markup DSL, statically checked, indentation based, `Graph API`-friendly.
+
+The main purpose of this DSL is to generate `GraphQL`-like query based on
+statically checked source code. This means that all you need is provide
+a `Graph API` and you're ready to render pages without writing any code to
+select proper dataset from database or something like this.
+
+Fully working example you can see here:
+`vmagamedov/sw.kinko <https://github.com/vmagamedov/sw.kinko>`_
+
+Example view (``index.kinko`` file)::
+
+  def main
+    "<!DOCTYPE html>"
+    html
+      body
+        ul
+          each feature features
+            li feature.title " / " feature.director
+
+For this view `Kinko` will generate query like this:
+
+.. code-block:: clojure
+
+  [{:features [:title :director]}]
+
+And here is how to render this example:
+
+.. code-block:: python
+
+  def main():
+      fn = lookup.get('index/main')
+      result = engine.execute(GRAPH, fn.query())
+      return fn.render(result)
+
+- ``lookup`` – is a `Kinko` views lookup;
+- ``GRAPH`` – is a `Graph API` definition;
+- ``engine`` – is a `Hiku` engine to execute queries against `Graph API`.
+
+Then view will render markup like this:
+
+.. code-block:: html
+
+  <!DOCTYPE html>
+  <html>
+    <body>
+      <ul>
+        <li>A New Hope / George Lucas</li>
+        <li>The Empire Strikes Back / Irvin Kershner</li>
+        ...
+      </ul>
+    </body>
+  </html>
