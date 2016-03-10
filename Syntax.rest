@@ -63,10 +63,9 @@ Further, most of the templating engines understand one template as one page.
 There is a notion, that you can render one template into one HTML page. In `Kinko`
 this is not true, `Kinko` source file is just a named container for functions.
 To render something using `Kinko`, you should know file name and function name
-– fully qualified view name.
-
-In the example above, we have a file named ``example.kinko`` with one function
-defined in it: ``hello``. Fully qualified name of this view will be ``example/hello``.
+– fully qualified view name. In the example above, we have a file named
+``example.kinko`` with one function defined in it: ``hello``. Fully qualified
+name of this view will be ``example/hello``.
 
 There are no **inheritance** and **inclusion**, which are often available in other markup
 generation tools. Instead, `Kinko` use **function composition** as a main tool
