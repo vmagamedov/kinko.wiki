@@ -55,7 +55,7 @@ clipboard, and convert it using this command:
 
   $ python -m kinko convert @
 
-`Kinko` will get copied content from clipboard and convert it into source code.
+`Kinko` will get content from clipboard and convert it into source code.
 
 Files structure
 ~~~~~~~~~~~~~~~
@@ -76,3 +76,67 @@ Indentation and calling conventions
 
 `Kinko` is basically a `Lisp` dialect with ability to use indentation instead of
 parentheses most of the time.
+
+We will use the ``div`` function to show how it can be called and nested:
+
+.. code-block:: clojure
+
+  div :class "container"
+    div "Content"
+
+In other imaginable `Lisp` DSL this could be written like this:
+
+.. code-block:: clojure
+
+  (div :class "container" (div "Content"))
+
+Or like this in `Python`:
+
+.. code-block:: python
+
+  div(div("Content"), class="container")
+
+You maybe noticed how `Kinko` lets you nest calls using indentation without
+complications.
+
+`Kinko` supports **positional and named arguments**. Order is significant
+only for positional arguments, named arguments can be specified
+in any order: before, among or after positional arguments, when possible.
+Named argument is a value (``"container"``) followed after keyword
+(``:class``). Previous example can be rewritten like this:
+
+.. code-block:: clojure
+
+  div (div "Content") :class "container"
+
+Or like this:
+
+.. code-block:: clojure
+
+  div :class "container" (div "Content")
+
+This is the same code. It also shows how to place **inline calls** using parentheses,
+this is useful and required sometimes.
+
+What if we have lots of arguments or huge arguments with markup?
+
+.. code-block:: clojure
+
+  div
+    :class "container"
+    div "Content"
+
+Or:
+
+.. code-block:: clojure
+
+  div
+    :class
+      "container"
+    div "Content"
+
+These are yet another equal to previous examples, which shows that named arguments
+can also use indentation. You can specify any number of named arguments using
+indentation, but only one positional argument can use indentation and it should be
+specified after all named indented arguments. This is the main **limitation**,
+noted in the beginning of this page.
