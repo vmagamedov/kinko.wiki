@@ -71,8 +71,8 @@ generation tools. Instead, `Kinko` use **function composition** as a main tool t
 Indentation and calling conventions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-`Kinko` is basically a `Lisp` dialect with ability to use indentation instead of
-parentheses most of the time.
+`Kinko` is basically a `Lisp` dialect with possibility to use indentation instead of
+parentheses most of the times.
 
 We will use the ``div`` function to show how it can be called and nested:
 
@@ -87,20 +87,20 @@ In other imaginable `Lisp` DSL this could be written like this:
 
   (div :class "container" (div "Content"))
 
-Or like this in `Python`:
+The same expression in `Python` DSL would look like this:
 
 .. code-block:: python
 
   div(div("Content"), class="container")
 
-You can see that `Kinko` lets you nest calls using indentation without
-complications.
+As you can see, `Kinko` allows you to nest calls using indentation in a clean way.
 
-`Kinko` supports **positional and named arguments**. Order is significant
+`Kinko` supports **positional** and **named** arguments. Order is significant
 only for positional arguments, named arguments can be specified
 in any order: before, among or after positional arguments, when possible.
-Named argument is a value (``"container"``) followed after keyword
-(``:class``). Previous example can be rewritten like this:
+
+In the above example named argument (``:class``) has a value (``"container"``).
+This example can also be rewritten like this:
 
 .. code-block:: clojure
 
@@ -112,10 +112,11 @@ Or like this:
 
   div :class "container" (div "Content")
 
-This is the same code. It also shows how to place **inline calls** using parentheses,
-this is useful and required sometimes.
+All those examples are equivalent. It also shows how to place **inline calls** using parentheses,
+this is very useful and necessary feature.
 
-What if we have lots of arguments or huge arguments with markup?
+What if we have lot of arguments or huge arguments with markup?
+Here are more possible ways to write the same code:
 
 .. code-block:: clojure
 
@@ -132,8 +133,8 @@ Or:
       "container"
     div "Content"
 
-These are yet another equal to previous examples, which shows that named arguments
-can also use indentation. You can specify any number of named arguments using
+As you can see,that named arguments can also use indentation.
+You can specify any number of named arguments using
 indentation, but only one positional argument can use indentation and it should be
 specified after all named indented arguments. This is the main **limitation**,
 noted in the beginning of this page.
