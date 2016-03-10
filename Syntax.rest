@@ -146,7 +146,7 @@ Or:
       "container"
     div "Content"
 
-As you can see,that named arguments can also use indentation.
+As you can see, that named arguments can also use indentation.
 You can specify any number of named arguments using
 indentation, but only one positional argument can use indentation and it should be
 specified after all named indented arguments. This is the main **limitation**,
