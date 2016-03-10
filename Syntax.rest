@@ -6,7 +6,9 @@ Note
   That's why it is needed to understand how to construct expressions using indentation
   and how they can't be constructed because of syntax limitations.
 
-To try examples, you will need some preparations::
+To try examples, you will need some preparations:
+
+.. code-block:: shell
 
   $ pyvenv env
   $ source env/bin/activate
@@ -17,10 +19,43 @@ Then you can create a view file named ``example.kinko`` with this content::
   def hello
     div "Hello World!!!"
 
-Finally you will be able to render this view using this command::
+Finally you will be able to render this view using this command:
+
+.. code-block:: shell
 
   $ python -m kinko render . example/hello
   <div>Hello world!!!</div>
+
+If you are really lazy human being, there is also a command to convert
+existing HTML markup into `Kinko` source code:
+
+.. code-block:: shell
+
+  $ pip install lxml  # optional dependency to parse HTML
+  $ python -m kinko convert - << EOF
+  > <html>
+  >   <head>
+  >     <title>Convert me</title>
+  >   </head>
+  >   <body>
+  >     Hello World!!!
+  >   </body>
+  > </html>
+  > EOF
+  html
+    head
+      title "Convert me"
+    body "Hello World!!!"
+
+And if you're really-really lazy and you are working on Mac OS X, you can copy
+HTML markup directly from Web Inspector or other browser's developer tools into
+clipboard, and convert it using this command:
+
+.. code-block:: shell
+
+  $ python -m kinko convert @
+
+`Kinko` will get copied content from clipboard and convert it into source code.
 
 Files structure
 ~~~~~~~~~~~~~~~
@@ -35,3 +70,9 @@ defined in it: ``hello``. Fully qualified name of this view will be ``example/he
 There are **no inheritance**, **no inclusion**, so often available in other markup
 generation tools. Everything is done using **functions composition** and `Kinko`
 syntax is specially designed to help compose them nicely and with little effort.
+
+Indentation and calling conventions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+`Kinko` is basically a `Lisp` dialect with ability to use indentation instead of
+parentheses most of the time.
