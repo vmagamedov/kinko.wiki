@@ -1,2 +1,23 @@
 In **Kinko** DSL everything is an expression. You can nest things using indentation,
 mostly, or using parentheses when you need to stay on the same line.
+
+Note
+  Mixing indentation-based syntax with expression-only policy is a challenging task.
+  That's why it is needed to understand how to construct expressions using indentation
+  and how they can't be constructed because of syntax limitations.
+
+To try examples above, you will need some preparations::
+
+  $ pyvenv env
+  $ source env/bin/activate
+  $ pip install click https://github.com/vmagamedov/kinko/archive/master.zip
+
+Then you can create a view file named ``example.kinko`` with this content::
+
+  def hello
+    div "Hello World!!!"
+
+Finally you will be able to render this view using this command::
+
+  $ python -m kinko render . example/hello
+  <div>Hello world!!!</div>
