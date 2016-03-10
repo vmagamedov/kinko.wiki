@@ -50,24 +50,24 @@ clipboard, and convert it using this command:
 Files structure
 ~~~~~~~~~~~~~~~
 
-`Kinko` has a basic flat filestructure with toplevel functions defined in them.
-We will refer to them as *views* in this documentation, to avoid naming them
-as templates.
+`Kinko` has a basic flat file structure with toplevel functions.
+We will refer to them as *views* in this documentation, to avoid calling them
+templates.
 
-Templates are about text templates, with some injected templating syntax.
+Templates are text files, with some injected templating syntax.
 They are not restricted to render only HTML, they can render any textual format
-with any syntax. `Kinko`, as other markup DSLs like Haml_ or Jade_, is not
-text based, it has it's own syntax, dedicated to describe HTML markup.
+with any syntax. While `Kinko`, as other markup DSLs like Haml_ or Jade_, is not
+text based, it has it's own syntax dedicated to describe HTML markup.
 
-Further, most of the templating engines understand one template as one page.
+Furthermore, most of the templating engines treat one template as one page.
 There is a notion, that you can render one template into one HTML page. In `Kinko`
 this is not true, `Kinko` source file is just a named container for functions.
 To render something using `Kinko`, you should know file name and function name
-– fully qualified view name. In the example above, we have a file named
+– fully qualified view name. In the example above, we have a file
 ``example.kinko`` with one function defined in it: ``hello``. Fully qualified
 name of this view will be ``example/hello``.
 
-There are no **inheritance** and **inclusion**, which are often available in other markup
+There is no **inheritance** or **inclusion**, which are often available in other markup
 generation tools. Instead, `Kinko` use **function composition** as a main tool
 to achieve similar goals, therefore its syntax was designed in a way to make
 composition as easy as possible.
