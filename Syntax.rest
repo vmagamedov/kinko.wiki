@@ -96,7 +96,7 @@ Or like this in `Python`:
 
   div(div("Content"), class="container")
 
-You maybe noticed how `Kinko` lets you nest calls using indentation without
+You can see that `Kinko` lets you nest calls using indentation without
 complications.
 
 `Kinko` supports **positional and named arguments**. Order is significant
