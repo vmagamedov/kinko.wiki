@@ -31,19 +31,11 @@ existing HTML markup into `Kinko` source code:
 
   $ pip install lxml  # optional dependency to parse HTML
   $ python -m kinko convert - << EOF
-  > <html>
-  >   <head>
-  >     <title>Convert me</title>
-  >   </head>
-  >   <body>
-  >     Hello World!!!
-  >   </body>
-  > </html>
+  > <div class="hello-message">
+  >   Hello World!!!
+  > </div>
   > EOF
-  html
-    head
-      title "Convert me"
-    body "Hello World!!!"
+  div :class "hello-message" "Hello World!!!"
 
 And if you're really-really lazy and you are working on Mac OS X, you can copy
 HTML markup directly from Web Inspector or other developer tool into
