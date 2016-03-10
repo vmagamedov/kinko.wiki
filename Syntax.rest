@@ -58,16 +58,15 @@ clipboard, and convert it using this command:
 Files structure
 ~~~~~~~~~~~~~~~
 
-In `Kinko` there is a basic flat files structure with functions defined in them.
-These functions are also called *views* in this documentation, to avoid naming them
+`Kinko` has a basic flat filestructure with toplevel functions defined in them.
+We will refer to them as *views* in this documentation, to avoid naming them
 as templates.
 
 In the example above, we have a file named ``example.kinko`` with one function
 defined in it: ``hello``. Fully qualified name of this view will be ``example/hello``.
 
-There are **no inheritance**, **no inclusion**, so often available in other markup
-generation tools. Everything is done using **functions composition** and `Kinko`
-syntax is specially designed to help compose them nicely and with little effort.
+There are no **inheritance** and **inclusion**, which are often available in other markup
+generation tools. Instead, `Kinko` use **function composition** as a main tool to achieve similar goals, therefore its syntax was designed in a way to make composition as easy as possible.
 
 Indentation and calling conventions
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
