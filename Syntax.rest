@@ -1,12 +1,10 @@
-In **Kinko** DSL everything is an expression. You can nest things using indentation,
-mostly, or using parentheses when you need to stay on the same line.
+In **Kinko** DSL everything is an expression. Those expressions are nested using indentations, parentheses can be used to keep them on the same line.
 
-Note
-  Mixing indentation-based syntax with expression-only policy is a challenging task.
-  That's why it is needed to understand how to construct expressions using indentation
-  and how they can't be constructed because of syntax limitations.
+  Note: Mixing indentation-based syntax with expression-only policy is a challenging task.
+  Therefore it is necessary to understand how to construct expressions using indentations
+  and limitations of this syntax approach.
 
-To try examples, you will need some preparations:
+You will need some preparations to run examples:
 
 .. code-block:: shell
 
@@ -14,12 +12,12 @@ To try examples, you will need some preparations:
   $ source env/bin/activate
   $ pip install click https://github.com/vmagamedov/kinko/archive/master.zip
 
-Then you can create a view file named ``example.kinko`` with this content::
+Now you can create a view file named ``example.kinko`` with this content::
 
   def hello
     div "Hello World!!!"
 
-Finally you will be able to render this view using this command:
+Finally, you can render view using this command:
 
 .. code-block:: shell
 
@@ -48,14 +46,14 @@ existing HTML markup into `Kinko` source code:
     body "Hello World!!!"
 
 And if you're really-really lazy and you are working on Mac OS X, you can copy
-HTML markup directly from Web Inspector or other browser's developer tools into
+HTML markup directly from Web Inspector or other developer tool into
 clipboard, and convert it using this command:
 
 .. code-block:: shell
 
   $ python -m kinko convert @
 
-`Kinko` will get content from clipboard and convert it into source code.
+`Kinko` will get content from clipboard and convert it into DSL.
 
 Files structure
 ~~~~~~~~~~~~~~~
