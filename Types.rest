@@ -29,7 +29,28 @@ Available types:
 
 - ``Nothing``, ``Boolean``, ``Integer``, ``String`` - simple scalar types;
 - ``Markup`` - HTML markup type;
-- ``Integer|String`` - `Union` of ``Integer`` and ``String`` types;
+- ``Integer|String`` - union of ``Integer`` and ``String`` types;
 - ``Option[Integer]`` - equivalent of ``Integer|Nothing`` type;
 - ``[Integer]`` - `List` with values of type ``Integer``;
 - ``{:foo Integer}`` - `Record` with field named ``foo`` and value of type ``Integer``.
+
+Here are some general union types, to simplify signatures::
+
+  StringLike == Nothing|Integer|String
+  MarkupLike == String|Markup
+
+Reference
+~~~~~~~~~
+
+::
+
+  def {name} :: *MarkupLike -> Markup
+
+Define a new function.
+
+::
+
+  if :: Boolean a -> Option[a]
+  if :: Boolean a b -> a|b
+
+Check condition and evaluate one or another expression.
