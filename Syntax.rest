@@ -140,7 +140,7 @@ Or:
 As you can see, that named arguments can also use indentation.
 You can specify any number of named arguments using
 indentation, but only one positional argument can use indentation and it should be
-specified after all named indented arguments. This is the main **limitation**,
+specified after all named indented arguments. This is the **limitation**,
 noted in the beginning of this page.
 
 .. _Haml: http://haml.info
