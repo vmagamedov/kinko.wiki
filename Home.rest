@@ -8,7 +8,9 @@ select proper dataset from database or something like this.
 Fully working example you can see here:
 `vmagamedov/sw.kinko <https://github.com/vmagamedov/sw.kinko>`_
 
-Example view (``index.kinko`` file)::
+Example view (``index.kinko`` file):
+
+.. code-block:: clojure
 
   def main
     "<!DOCTYPE html>"
