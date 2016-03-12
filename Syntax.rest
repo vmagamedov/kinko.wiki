@@ -143,5 +143,33 @@ indentation, but only one positional argument can use indentation and it should 
 specified after all named indented arguments. This is the **limitation**,
 noted in the beginning of this page.
 
+Function definition and call
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+There are no import statements or something like this. All you need is just to
+call a function using fully qualified name:
+
+.. code-block:: clojure
+
+  def func
+    div
+      foo/bar
+
+Here you can see a call of function ``bar`` from module ``foo``.
+
+If you want to call a function, defined in the same module, you don't need
+to specify it's module name, you can use shorter form:
+
+.. code-block:: clojure
+
+  def foo
+    div "Lorem"
+
+  def bar
+     div
+       ./foo
+
+``./foo`` here refer to the function ``foo`` from the same module.
+
 .. _Haml: http://haml.info
 .. _Jade: http://jade-lang.com
