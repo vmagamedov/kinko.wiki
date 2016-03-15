@@ -146,6 +146,10 @@ noted in the beginning of this page.
 Function definition and call
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+As was stated earlier, `Kinko` source code is all about functions definition and
+calling them, as like in general purpose programming languages with modules
+support.
+
 There are no import statements or something like this. All you need is just to
 call a function using fully qualified name:
 
