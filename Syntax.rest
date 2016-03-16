@@ -157,35 +157,47 @@ Here is a simplest function definition:
   def foo
     "Hello World!!!"
 
-Functions can have arguments and `Kinko` supports positional and named arguments,
-but user-defined functions currently can have only named arguments. Another
-weird feature of `Kinko` is that arguments are not defined in the top of the
-function definition, but in their's body by placing **placeholders**.
-
-There are no import statements or something like this. All you need is just to
+There are **no import statements** or something like this. All you need is just to
 call a function using fully qualified name:
 
 .. code-block:: clojure
 
-  def func
+  def foo
     div
-      foo/bar
+      b/bar
 
-Here you can see a call of function ``bar`` from module ``foo``.
+Here you can see a call of function ``bar`` from module ``b``.
 
 If you want to call a function, defined in the same module, you don't need
-to specify it's module name, you can use shorter form:
+to specify it's module name, you can use a shorter form:
 
 .. code-block:: clojure
 
   def foo
-    div "Lorem"
+    div
+      ./baz
 
-  def bar
-     div
-       ./foo
+  def baz
+     "Hello world!!!"
 
-``./foo`` here refer to the function ``foo`` from the same module.
+``./baz`` here refer to the function ``baz`` from the same module.
+
+Functions can have arguments and `Kinko` supports positional and named arguments,
+but user-defined functions can have only named arguments. Another weird feature
+of `Kinko` is that arguments are not defined in the top of the function definition,
+but in their's body by placing **placeholders**:
+
+.. code-block:: clojure
+
+  def foo
+    div
+      ./baz :arg "Hello World!!!"
+
+  def baz
+    div #arg
+
+Here ``#arg`` is a placeholder, which defines argument with name ``arg`` in the
+``baz`` function.
 
 .. _Haml: http://haml.info
 .. _Jade: http://jade-lang.com
