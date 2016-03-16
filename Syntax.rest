@@ -150,6 +150,18 @@ As was stated earlier, `Kinko` source code is all about functions definition and
 calling them, as like in general purpose programming languages with modules
 support.
 
+Here is a simplest function definition:
+
+.. code-block:: clojure
+
+  def foo
+    "Hello World!!!"
+
+Functions can have arguments and `Kinko` supports positional and named arguments,
+but user-defined functions currently can have only named arguments. Another
+weird feature of `Kinko` is that arguments are not defined in the top of the
+function definition, but in their's body by placing **placeholders**.
+
 There are no import statements or something like this. All you need is just to
 call a function using fully qualified name:
 
