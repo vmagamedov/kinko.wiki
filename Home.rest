@@ -37,7 +37,8 @@ And here is how to render this example:
 
 - ``lookup`` – is a `Kinko` views lookup;
 - ``GRAPH`` – is a `Graph API` definition;
-- ``engine`` – is a `Hiku` engine to execute queries against `Graph API`.
+- ``engine`` – is a `Hiku <https://github.com/vmagamedov/hiku>`_ engine to
+  execute queries against `Graph API`.
 
 Then view will render markup like this:
 
