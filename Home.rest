@@ -18,7 +18,7 @@ Example view (``index.kinko`` file):
       body
         ul
           each feature features
-            li feature.title " / " feature.director
+            li "{feature.title} / {feature.director}"
 
 For this view `Kinko` will generate query like this:
 
